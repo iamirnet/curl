@@ -184,3 +184,28 @@ if ( !function_exists('i_curl_random_ua'))
         return \iAmirNet\Curl\iCurl::randomUA($url);
     }
 }
+
+// Check if the 'i_curl_stream' function already exists before declaring it
+if ( !function_exists('i_curl_stream'))
+{
+    /**
+     * Sends a request and reads the response body as it arrives.
+     *
+     * This function is a shortcut for the iCurl::stream method.
+     *
+     * @param string $base The base URL for the request.
+     * @param string $url The specific endpoint of the URL.
+     * @param callable $on_chunk Called with every chunk of the response body.
+     * @param array $params Optional query parameters.
+     * @param mixed $data Optional data to send with the request.
+     * @param array $headers Optional headers to include in the request.
+     * @param string $method The HTTP method to use (default is 'GET').
+     * @param array $options Additional curl options to pass.
+     *
+     * @return mixed The response from the iCurl::stream function.
+     */
+    function i_curl_stream(string $base, string $url, callable $on_chunk, array $params = [], $data = null, array $headers = [], string $method = 'GET', array $options = [])
+    {
+        return \iAmirNet\Curl\iCurl::stream($base, $url, $on_chunk, $params, $data, $headers, $method, $options);
+    }
+}

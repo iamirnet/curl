@@ -68,6 +68,24 @@ class iCurlService
     }
 
     /**
+     * Reads the response body of a request as it arrives, chunk by chunk.
+     * @param string $endpoint The endpoint for the request (relative to base URL).
+     * @param callable $on_chunk Called with every chunk of the response body.
+     * @param array $params The query parameters to include in the request.
+     * @param mixed $data The data to send in the request body.
+     * @param array $headers Additional headers to add to the request.
+     * @param string $method The HTTP method to use (GET, POST, etc.).
+     * @param array $options Additional cURL options.
+     * @return array The outcome of the stream, as iCurl::stream returns it.
+     */
+    public function stream(string $endpoint, callable $on_chunk, array $params = [], $data = null, array $headers = [], string $method = 'GET', array $options = [])
+    {
+        foreach ($this->options as $index => $option)
+            $options[$index] = $option;
+        return iCurl::stream($this->base, $endpoint, $on_chunk, $params, $data, array_merge($this->headers, $headers), $method, $options);
+    }
+
+    /**
      * Makes a GET request to the given endpoint.
      * @param string $endpoint The endpoint for the request (relative to base URL).
      * @param array $params Query parameters for the request.
